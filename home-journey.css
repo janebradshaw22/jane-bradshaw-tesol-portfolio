@@ -1,0 +1,31 @@
+/* Homepage journey, using the shared portfolio palette. */
+.credentials-band { background: var(--sage); border-block: 1px solid var(--line); padding: 1.5rem clamp(1.25rem, 5vw, 4rem); }
+.credentials-band ul { max-width: var(--measure); margin: 0 auto; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.credentials-band li { padding: .5rem 1.4rem; text-align: center; color: var(--evergreen); font-family: Georgia, serif; font-size: clamp(1rem, 1.6vw, 1.25rem); font-weight: 700; line-height: 1.4; align-content: center; }
+.credentials-band li + li { border-left: 1px solid var(--terracotta); }
+.journey { padding-block: clamp(2.5rem, 6vw, 5rem); }
+.journey-intro { max-width: 49rem; margin-bottom: 2.5rem; }
+.journey-intro h2 { font-size: clamp(2rem, 4vw, 3rem); scroll-margin-top: 1.5rem; }
+.journey-intro > p:last-child { font-size: 1.08rem; }
+.journey-list { padding: 0; margin: 0; list-style: none; counter-reset: journey; }
+.journey-list > li { counter-increment: journey; display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: 1.5rem; position: relative; padding-bottom: 1.5rem; }
+.journey-list > li::before { content: counter(journey, decimal-leading-zero); display: grid; place-items: center; align-self: start; width: 3.5rem; height: 3.5rem; border: 1px solid var(--terracotta); border-radius: 50%; background: var(--parchment); color: var(--terracotta); font-family: Georgia, serif; font-size: 1.25rem; z-index: 1; }
+.journey-list > li:not(:last-child)::after { content: ''; position: absolute; left: 1.75rem; top: 3.5rem; bottom: 0; width: 1px; background: var(--line); }
+.journey-list article { background: var(--parchment); border: 1px solid var(--line); border-left: 3px solid var(--terracotta); padding: clamp(1.25rem, 3vw, 2rem); }
+.journey-list > li:nth-child(even) article { background: #edf0e5; }
+.journey-list h3 { max-width: 38rem; font-size: clamp(1.35rem, 2.5vw, 1.8rem); line-height: 1.2; margin-bottom: 1rem; }
+.journey-place { font-size: .78rem; letter-spacing: .09em; text-transform: uppercase; font-weight: 700; color: var(--sage-deep); margin-bottom: .6rem; }
+.journey-list article > p:last-child { max-width: 48rem; margin-bottom: 0; }
+.journey-next { margin: 1.5rem 0 0 5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: .75rem; }
+.journey-next p { width: 100%; margin-bottom: .25rem; }
+@media (max-width: 680px) {
+  .credentials-band { padding: .75rem 1.25rem; }
+  .credentials-band ul { grid-template-columns: 1fr; }
+  .credentials-band li { padding: .85rem .25rem; }
+  .credentials-band li + li { border-left: 0; border-top: 1px solid var(--line); }
+  .journey-list > li { grid-template-columns: 2.25rem minmax(0, 1fr); gap: .65rem; }
+  .journey-list > li::before { width: 2.25rem; height: 2.25rem; font-size: 1rem; }
+  .journey-list > li:not(:last-child)::after { left: 1.125rem; top: 2.25rem; }
+  .journey-next { margin-left: 0; }
+}
+@media print { .journey-list article, .credentials-band { background: white; } .journey-list > li { break-inside: avoid; } }
