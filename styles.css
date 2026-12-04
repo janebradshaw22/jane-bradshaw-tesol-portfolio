@@ -96,6 +96,12 @@ p { margin: 0 0 1rem; }
 .placeholder-large { font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.4rem, 3vw, 2rem); color: var(--evergreen); margin: 0; }
 .quote-panel { padding: clamp(1.5rem, 4vw, 3rem); background: var(--sage); margin-bottom: 1.5rem; }
 .quote-mark { font-family: Georgia, serif; color: var(--terracotta); font-size: 3rem; line-height: .7; margin-bottom: .6rem; }
+.section-intro { color: var(--muted); margin-bottom: 1.25rem; }
+.student-quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-block: 1.25rem 1.5rem; }
+.student-quote { margin: 0; padding: clamp(1.25rem, 3vw, 1.75rem); background: var(--sage); border-top: .25rem solid var(--terracotta); box-shadow: 0 .25rem .8rem rgba(50,54,43,.06); }
+.student-quote p { margin: 0; font-family: Georgia, "Times New Roman", serif; color: var(--evergreen); font-size: 1.08rem; line-height: 1.65; }
+.student-quote footer { margin-top: 1rem; color: var(--muted); font-size: .88rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.student-quote-wide { grid-column: 1 / -1; }
 .question-list { padding-left: 1.35rem; }
 .question-list li { padding: .35rem 0 .35rem .25rem; }
 .philosophy-content h2:not(:first-child) { margin-top: 2.25rem; }
@@ -169,6 +175,8 @@ p { margin: 0 0 1rem; }
   .subnav { padding-inline: 1rem; }
   .portfolio-cards { grid-template-columns: 1fr; }
   .portfolio-card:last-child { grid-column: auto; display: flex; align-items: flex-start; }
+  .student-quotes { grid-template-columns: 1fr; }
+  .student-quote-wide { grid-column: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
